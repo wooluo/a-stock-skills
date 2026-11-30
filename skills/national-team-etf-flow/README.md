@@ -12,8 +12,9 @@
 ```
 SKILL.md              # agent 工作流（两段式 + 硬性门控）
 scripts/wwfetch.py    # 数据采集层（CLI + 库）
-scripts/compute_signals.py  # 8维骨架分
-scripts/assemble_report.py  # 报告组装（闭环合并 agent_analysis.json）
+scripts/compute_signals.py  # 8维骨架分 + 图表数据序列
+scripts/charts.py     # 纯Python内联SVG图表渲染器（融合图/柱状/雷达/环形）
+scripts/assemble_report.py  # 报告组装（闭环合并 agent_analysis.json，MD+HTML仪表盘）
 references/           # API契约 / 分析方法论 / 报告模板
 personas/             # 5 个评委角色 YAML
 ```

@@ -395,6 +395,7 @@ def compute(index_key: str, tail: int = 260, etf_filter=None, use_cache=True, ca
         "group": group,
         "etfs": etf_rows,
         "signals_hot": hot,
+        "charts": build_chart_series(b),
         "raw_extras": {
             "index_turnover_tail": b["index_turnover_tail"][-40:],
             "margin_index_tail": b["margin_index_tail"][-20:],
@@ -409,6 +410,50 @@ def compute(index_key: str, tail: int = 260, etf_filter=None, use_cache=True, ca
         json.dump(out, f, ensure_ascii=False, indent=2)
     out["_saved_to"] = cpath
     return out
+
+
+def build_chart_series(b, fusion_days=240, flow_days=90, mono_days=150):
+    """
+    从 bundle 原始数据构建 HTML 报告所需图表序列（自包含 SVG 渲染用）。
+    fusion: 指数点位×组内合计前复权份额（双轴融合图）
+    flow_daily: 组内日度净申赎金额（正负柱状图）
+    basis / if_oi / margin: 衍生品与融资单线图序列
+    """
+    # 组内逐日合计份额与净申赎额
+    by_date_units, by_date_flow = {}, {}
+    for e in b["etfs"]:
+        for r in e.get("series_tail", []):
+            d = r.get("date")
+            if not d:
+                continue
+            if r.get("qfq_total_units_yi") is not None:
+                by_date_units[d] = by_date_units.get(d, 0.0) + r["qfq_total_units_yi"]
+            dl, p = r.get("qfq_delta_units_yi"), (r.get("etf_qfq_avg_price_est") or r.get("etf_qfq_close"))
+            if dl is not None and p:
+                by_date_flow[d] = by_date_flow.get(d, 0.0) + dl * p
+
+    idx_close = {r["date"]: r.get("close") for r in b.get("index_turnover_tail", []) if r.get("date")}
+
+    dates_all = sorted(set(idx_close) & set(by_date_units))
+    dates_all = dates_all[-fusion_days:]
+    fusion = [{"date": d, "index_close": idx_close[d], "units_yi": round(by_date_units[d], 1)} for d in dates_all]
+
+    fd = sorted(by_date_flow)[-flow_days:]
+    flow_daily = [{"date": d, "flow_yi": round(by_date_flow[d], 2)} for d in fd]
+
+    ifp = b.get("if_panel") or {}
+    basis = [{"date": r["date"], "basis_rate_pct": r.get("basis_rate_pct"),
+              "same_dte_pct": r.get("same_dte_percentile")}
+             for r in (ifp.get("basis_tail") or [])][-mono_days:]
+    if_oi = [{"date": r["date"], "open_interest_wan": r.get("open_interest_wan")}
+             for r in (ifp.get("activity_tail") or [])][-mono_days:]
+    margin = [{"date": r["date"],
+               "index_financing_balance_yi": r.get("index_financing_balance_yi"),
+               "etf_group_financing_balance_yi": r.get("etf_group_financing_balance_yi")}
+              for r in b.get("margin_index_tail", [])][-mono_days:]
+
+    return {"fusion": fusion, "flow_daily": flow_daily, "basis": basis,
+            "if_oi": if_oi, "margin": margin}
 
 
 def _dim(name, score, note):

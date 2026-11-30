@@ -1,7 +1,7 @@
 ---
 name: 国家队ETF资金动态
 description: 追踪中央汇金/证金「国家队」宽基ETF资金动向：份额申赎、汇金披露持仓、IF股指期货基差与套保迹象、融资余额、成交异动。数据源 wangwang-etf.com。当用户问"国家队/汪汪队/汇金在买什么、护盘了吗、宽基ETF资金流、IF基差异常、套保迹象"时使用。生成 UZI-Skill 式多维度深度分析报告。
-version: 1.0.0
+version: 1.1.0
 category: market-flow
 metadata:
   tags: [etf, national-team, fund-flow, 汇金, 证金, IF股指期货, 资金流, A股]
@@ -131,9 +131,16 @@ python3 compute_signals.py --index <indexKey>
 python3 assemble_report.py --index hs300 --html --out reports/
 ```
 
-产出 Markdown + 自包含 HTML（深色仪表盘风格）。组装器自动做闭环合并并注入免责声明。
-出报告前自查：punchline 有冲突感吗？每轮辩论引数字了吗？核心结论有定论吗？
-缺任何一项，回去重写再组装。
+产出 Markdown + **UZI 式自包含 HTML 仪表盘**（Bloomberg Dark 终端风，Bento 卡片布局）：
+- 环形总分 + 8 维评分卡（骨架分条形 + agent 评语）+ 维度雷达图
+- **指数×合计份额融合图**（双轴）、**日度净申赎柱状图**（红绿，悬停看数值）
+- IF 基差率走势、指数成分股融资余额走势（衍生品/杠杆面板）
+- 汇金披露持仓表、逐 ETF 信号表
+- 评委团聊天室（气泡）、Great Divide 多空辩论、核心结论/情景/风险卡片
+
+所有图表为纯 Python 内联 SVG（`scripts/charts.py`），无 CDN 依赖、离线可看、悬停有数值提示。
+组装器自动做闭环合并并注入免责声明。出报告前自查：punchline 有冲突感吗？
+每轮辩论引数字了吗？核心结论有定论吗？缺任何一项，回去重写再组装。
 
 ## 📊 8 维体系（衡量"国家队资金活跃度/异常度"）
 

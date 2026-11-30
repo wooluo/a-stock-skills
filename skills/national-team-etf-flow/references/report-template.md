@@ -1,6 +1,29 @@
 # 报告章节模板（UZI-Skill 式深度报告）
 
-组装器 `assemble_report.py` 自动生成以下章节；`agent_analysis.json` 提供定性部分。
+组装器 `assemble_report.py` 自动生成 Markdown 与 HTML 两种形态；
+`agent_analysis.json` 提供定性部分。HTML 为 UZI 式 Bloomberg Dark 终端风
+Bento 仪表盘（自包含内联 SVG，离线可看）。
+
+## HTML 仪表盘布局（10 区）
+
+```
+HERO      标题 / 元信息chips / 环形总分 / 🚨实时异动 / 免责声明条
+01 信号仪表盘    8维评分卡（条形+双评语）+ 维度雷达图
+02 组级资金汇总   合计份额 / 5日·20日净申赎额 / ETF数量
+03 趋势图        指数×合计份额双轴融合图 + 日度净申赎红绿柱状图（近90日）
+04 衍生品与杠杆   IF基差率走势（同DTE分位注记）+ 融资余额走势 + IF统计卡
+05 汇金披露追踪   季度披露表（占比/市值/变动）
+06 逐ETF信号明细   份额/净申赎/异动分位/连续方向
+07 评委团审判席    聊天气泡（头像+立场tag+信心分）+ 共识卡
+08 Great Divide   多空立场对峙 + 💥punchline + ≥3轮辩论气泡
+09 核心结论/情景   编号结论卡 + bull/base/bear三卡
+10 风险清单      左红边风险卡
+FOOTER    方法论附注
+```
+
+图表由 `scripts/charts.py` 纯 Python 渲染为内联 SVG：
+`dual_line_chart`（双轴融合）、`flow_bar_chart`（正负柱）、`line_chart`（面积线）、
+`radar_chart`（雷达）、`score_ring`（环形分）。柱状图/折线均带 `<title>` 悬停数值。
 
 ```
 # 国家队ETF资金动态 · 深度分析报告
