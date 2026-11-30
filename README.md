@@ -14,7 +14,7 @@ cp -r a-stock-skills/skills/* ~/.hermes/skills/
 
 每个 skill 目录自带 `SKILL.md`（agent 自动读取）+ 可选 `scripts/`、`references/`、`assets/`。
 
-## Skill 清单（22 个）
+## Skill 清单（23 个）
 
 ### 选股 / 筛股
 
@@ -27,6 +27,7 @@ cp -r a-stock-skills/skills/* ~/.hermes/skills/
 | `bnf-stock-picking` / `bnf-panic-bottom` | BNF（小手川隆）恐慌抄底：5 日跌幅>15% + 恐慌量比>2.0x + 缩量企稳 + 反弹确认 |
 | `cb-screening` | 可转债筛选：正股先行，转债跟随 |
 | `etf-fundflow-monitor` | 国家队 ETF 份额监控与信号回测 |
+| `national-team-etf-flow` | 国家队 ETF 资金动态深度报告：wangwang-etf.com 十接口数据 → 8 维骨架分（份额申赎 / 汇金披露 / IF 基差 / 融资余额）→ UZI 式两段式闭环（评委团 role-play + 多空大分歧辩论 + 情景推演），产出 Markdown/HTML 报告 |
 | `a-stock-analysis-playbooks` | A 股分析三通道手册集：盘中异动归因 + 财报法证拆解 |
 | `pa-agent-cli` | 两阶段 AI 驱动 K 线分析 + K 线图生成（基于 [wooluo/PA-agent](https://github.com/wooluo/PA-agent)） |
 | `aidc-stock-trading` | AIDC 全产业链量化交易策略 |
