@@ -1,6 +1,10 @@
 ---
 name: mag7-crash-monitor
+display_name: Mag7崩盘监控
+display_name_en: Mag7 Crash Monitor
 description: Magnificent 7美股崩盘监控。追踪10只(Mag7+SpaceX+MSTR+ARM)+6条崩盘导火索+OpenAI资金链脆弱性。新浪美股数据源。
+description_zh: Magnificent 7 美股崩盘监控：追踪10只（Mag7+SpaceX+MSTR+ARM）+ 6条崩盘导火索 + OpenAI资金链脆弱性，新浪美股数据源。
+description_en: Magnificent-7 crash monitor - tracks 10 tickers (Mag7 + SpaceX + MSTR + ARM), six crash triggers, and OpenAI funding-chain fragility. Sina US-market data source.
 triggers:
   - 美股
   - Mag7

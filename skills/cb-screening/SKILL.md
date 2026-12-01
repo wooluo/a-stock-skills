@@ -1,10 +1,13 @@
 ---
 name: cb-screening
+display_name_en: CB Screening (Underlying-First)
 display_name: 可转债正股先行筛选
 description: |
   核心哲学：正股先行，转债跟随。先筛正股趋势好的，再挑转债价格低的。
   数据流(v4)：腾讯批量扫描转债价格 → smartbox搜正股 → mootdx判正股趋势 → 排序。
   触发词：「可转债」「转债」「双低」「债」「转债筛选」
+description_zh: 可转债筛选：正股先行，转债跟随。先筛正股趋势好的，再挑转债价格低的。数据流(v4) - 腾讯批量扫描转债价格 → 搜索正股 → 判正股趋势 → 排序输出。
+description_en: Convertible-bond screening, underlying-first - filter for strong underlying trends first, then pick cheaply priced bonds. Pipeline - batch quote scan, underlying lookup, trend filter, ranked output.
 triggers:
   - 可转债
   - 转债扫描

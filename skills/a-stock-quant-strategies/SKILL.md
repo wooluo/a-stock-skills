@@ -1,9 +1,13 @@
 ---
 name: a-stock-quant-strategies
+display_name: A股量化策略全流程
+display_name_en: A-Stock Quant Strategies
 description: |-
   A股量化交易策略全流程：筹码集中度筛选（主力吸筹信号）、产业链量化分析（分板块差异化参数）、
   持仓卖出纪律监控（V7.1动态止损+移动止盈）。覆盖从选股到卖出的完整量化工作流。
   V7.1已部署(5/27)：SL5/8/12 + TP12% + TS6+6% → +28,333%（胜率64.9%）
+description_zh: A股量化交易策略全流程：筹码集中度筛选（主力吸筹信号）、产业链量化分析（分板块差异化参数）、持仓卖出纪律监控（V7.1动态止损+移动止盈），覆盖从选股到卖出的完整量化工作流。
+description_en: Full A-share quant workflow - chip-concentration screening (main-force accumulation signals), industry-chain quantitative analysis with per-sector parameters, and position-exit discipline monitoring (V7.1 dynamic stops plus trailing take-profit).
 trigger: 筹码集中度, CYQ筛选, 集中度筛选, 产业链分析, 上下游分析, 卖出监控, 持仓监控, 该卖吗, 止盈, 止损, 产业链量化, AIDC, 绿电, 行业链, 供应链量化, 主力吸筹, 筹码收敛, 筹码分布, 是你卖的, 谁卖的, 模拟盘, simulation
 version: "1.0"
 created: 2026-06-02

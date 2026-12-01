@@ -1,6 +1,10 @@
 ---
 name: stock-screening
+display_name: A股盘前选股V9.1
+display_name_en: A-Stock Screening
 description: A股盘前选股全流程：V9.1扫描器(MA10单线+资金面因子+评分75-99) → 盘感资金筛选 → 五模型量化增强。回测冠军止盈止损：SL-8%+激活3%+回落0.5%+10天(88笔/80.7%胜率/+300.5%/PF3.58)。旧V9.1参数(TP+4%回落2%→+140%)已被淘汰。输出Telegram格式推荐表。
+description_zh: A股盘前选股全流程：V9.1扫描器（MA10单线+资金面因子+评分75-99）→ 盘感资金筛选 → 五模型量化增强。回测冠军止盈止损 - SL-8%+激活3%+回落0.5%+10天（88笔/80.7%胜率/+300.5%/PF3.58），输出推荐表。
+description_en: Full pre-market A-share screening pipeline - V9.1 scanner (MA10 single-line, fund-flow factors, 75-99 scoring), capital-flow filter, five-model quant enhancement. Champion exit rules - SL-8% with 3% activation, 0.5% trail, 10-day hold (80.7% win rate, PF 3.58).
 triggers:
   - 选股
   - 盘前选股

@@ -1,6 +1,10 @@
 ---
 name: global-risk-triage
+display_name: 跨市场风险分诊
+display_name_en: Global Risk Triage
 description: 跨市场危机判定：美股泡沫/海外杠杆雷。Use when 问“X的雷/泡沫是不是爆了”。
+description_zh: 跨市场危机判定：美股泡沫/海外杠杆雷。当用户问“X的雷/泡沫是不是爆了”时使用。
+description_en: Cross-market crisis triage - US equity bubbles, offshore leverage blow-ups. Trigger on is-this-bubble-about-to-blow questions.
 version: 1.0.0
 author: hermes-curator
 license: MIT
