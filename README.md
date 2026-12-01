@@ -14,7 +14,7 @@ cp -r a-stock-skills/skills/* ~/.hermes/skills/
 
 每个 skill 目录自带 `SKILL.md`（agent 自动读取）+ 可选 `scripts/`、`references/`、`assets/`。
 
-## Skill 清单（23 个）
+## Skill 清单（24 个）
 
 ### 选股 / 筛股
 
@@ -48,6 +48,7 @@ cp -r a-stock-skills/skills/* ~/.hermes/skills/
 | `deep-analysis` | 个股深度分析：22 维数据采集 → 66 位投资大佬评委 role-play → DCF / 杀猪盘检测 → HTML 报告 |
 | `investor-panel` | 65 位投资大佬评审团 |
 | `lhb-analyzer` | 龙虎榜深度分析：识别游资席位、机构 vs 游资博弈 |
+| `kline-scenario-forecast` | K线情景推演图：历史真实K线 + 三情景概率路径 fan chart（概率锥/关键价位/催化剂时间轴/情景概率表），锚点强制可追溯至分析结论，自包含 SVG 零依赖 |
 
 以上三个源自开源项目 [wbh604/UZI-Skill](https://github.com/wbh604/UZI-Skill)（v3.x），本仓库收录的版本包含本人在其基础上的本地适配，感谢原作者。
 
