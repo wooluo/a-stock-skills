@@ -7,9 +7,8 @@ description_zh: 国家队ETF份额监控与信号回测。当用户问国家队�
 description_en: National-team ETF share monitoring and signal backtesting - pulls data from wangwang-etf.com when asked about national-team entries.
 version: 1.2.0
 metadata:
-  hermes:
-    tags: [etf, fund-flow, national-team, backtest, wangwang-etf]
-    related_skills: [strategy-backtest-framework, stock-screening]
+  tags: [etf, fund-flow, national-team, backtest, wangwang-etf]
+  related_skills: [strategy-backtest-framework, stock-screening]
 ---
 
 # ETF 份额/资金流监控（wangwang-etf.com）

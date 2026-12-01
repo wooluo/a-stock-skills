@@ -1,17 +1,16 @@
 ---
 name: investor-panel
-display_name: 65大佬评审团（UZI）
-display_name_en: Investor Panel (UZI)
+display_name: 65大佬评审团
+display_name_en: Investor Panel
 description: 65 位投资大佬评审团。给定一只股票的 dimensions.json 和 raw_data.json，让 65 位投资者各自按自己的方法论打分并输出 Pydantic Signal（signal/confidence/score/verdict/comment）。覆盖经典价值派、成长投资派、宏观对冲派、技术趋势派、中国价投派、A股游资派、量化系统派、科技领袖派、AI 卡位猎手 9 大流派。当用户请求"评审团/65 大佬怎么看/某某会买吗/做一次大佬投票"时使用。
 description_zh: 65位投资大佬评审团（源自 UZI-Skill）：给定个股 dimensions.json/raw_data.json，65位投资者按各自方法论打分并输出结构化 Signal，覆盖9大流派（价值/成长/宏观对冲/技术趋势/中国价投/游资/量化/科技领袖/AI卡位）。当用户请求“评审团/大佬投票/某某会买吗”时使用。
-description_en: 65-investor jury (from UZI-Skill) - given a stock's dimensions.json and raw_data.json, 65 investors score it through their own methodologies and emit structured signals across 9 schools (value, growth, macro, technical, China value, hot-money, quant, tech leaders, AI-native). Trigger on panel-vote requests.
+description_en: 65-investor jury (from UZI-Skill) - given a stock's dimensions.json and raw_data.…
 version: 3.9.2
-author: FloatFu-true
-license: MIT
 metadata:
-  hermes:
-    tags: [finance, investor-panel, voting, role-play, a-share, value-investing, growth-investing]
-    related_skills: [deep-analysis]
+  tags: [finance, investor-panel, voting, role-play, a-share, value-investing, growth-investing]
+  related_skills: [deep-analysis]
+  author: FloatFu-true
+  license: MIT
 ---
 
 # Investor Panel · 50 贤评审团

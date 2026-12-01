@@ -5,7 +5,9 @@ display_name_en: Daily Trading Discipline
 description: 每日交易纪律冷酷自检。零和博弈中的铁律执行检查表，强制面对真实决策记录，不找借口不自我感动。
 description_zh: 每日交易纪律冷酷自检：零和博弈中的铁律执行检查表，强制面对真实决策记录，不找借口不自我感动。
 description_en: Cold, honest daily self-audit of trading discipline - an iron-rule checklist for a zero-sum game that forces you to face your actual decision log. No excuses, no self-flattery.
-trigger: 每日复盘, 交易自检, 纪律检查, 自我反省, 盘后总结, 交易日记, 全面分析
+version: 1.0.0
+metadata:
+  trigger: 每日复盘, 交易自检, 纪律检查, 自我反省, 盘后总结, 交易日记, 全面分析
 ---
 
 # 每日交易纪律冷酷自检

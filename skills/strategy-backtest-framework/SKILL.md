@@ -2,20 +2,12 @@
 name: strategy-backtest-framework
 display_name: 本地策略回测框架
 display_name_en: Strategy Backtest Framework
-version: "1.0"
-description: |
-  本地K线缓存驱动的A股策略回测框架。用~/oddindicators/data/klines_cache/的5000+只全量历史K线，
-  实现任意选股规则+止盈止损+仓位管理的日级回测。
-  触发词：「回测」「策略回测」「backtest」「测试这个策略」「跑一下这个选股规则」
+description: 本地K线缓存驱动的A股策略回测框架。用~/oddindicators/data/klines_cache/的5000+只全量历史K线， 实现任意选股规则+止盈止损+仓位管理的日级回测。 触发词：「回测」「策略回测」「backtest」「测试这个策略」「跑一下这个选股规则」
 description_zh: 本地K线缓存驱动的A股策略回测框架：基于全量5000+只历史K线，实现任意选股规则+止盈止损+仓位管理的日级回测。
 description_en: Local K-line-cache-driven backtest framework for A-shares - day-level backtests of any screening rule with stop-loss/take-profit and position sizing over 5,000+ symbols of history.
-triggers:
-  - 回测
-  - 策略回测
-  - backtest
-  - 测试策略
-  - 跑回测
-  - 选股规则回测
+version: 1.0.0
+metadata:
+  triggers: 回测, 策略回测, backtest, 测试策略, 跑回测, 选股规则回测
 ---
 
 # 策略回测框架

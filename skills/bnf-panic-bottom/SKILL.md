@@ -5,14 +5,9 @@ display_name_en: BNF Panic Bottom
 description: BNF(小手川隆)恐慌抄底策略：暴跌+恐慌放量+缩量企稳+反弹确认。576参数组合暴力搜索全验证(100%正收益)，最优77%胜率+15%/PF7.9。与V9.1追涨互补的双通道抄底系统。
 description_zh: BNF恐慌抄底策略：暴跌+恐慌放量+缩量企稳+反弹确认。576参数组合暴力搜索全验证（100%正收益），最优77%胜率+15%/PF7.9。与V9.1追涨互补的双通道抄底系统。
 description_en: BNF-style panic-bottom strategy - crash plus panic volume, shrinking-volume stabilization, rebound confirmation. Verified by brute-force search over 576 parameter combos (100% positive runs), best 77% win rate, PF 7.9. Complements the V9.1 momentum channel.
-triggers:
-  - BNF
-  - 恐慌抄底
-  - 抄底
-  - 暴跌买入
-  - 错杀
-  - bnf
-  - panic-bottom
+version: 1.0.0
+metadata:
+  triggers: BNF, 恐慌抄底, 抄底, 暴跌买入, 错杀, bnf, panic-bottom
 ---
 
 # BNF恐慌抄底策略
