@@ -20,8 +20,9 @@ metadata:
 读取以下输入：
 - `.cache/{ticker}/dimensions.json` — 19 维评分
 - `.cache/{ticker}/raw_data.json` — 原始数据
-- `scripts/lib/investor_db.py` — 65 人元数据
-- `scripts/lib/seat_db.py` — 22 位游资射程规则
+- `scripts/lib/investor_db.py` — 投资人元数据（源自 deep-analysis lib）
+- `assets/investor-cards.json` — 投资人卡片（源自 UZI-Skill）
+- `scripts/lib/seat_db.py` — 游资射程规则库（源自 deep-analysis lib）
 
 输出：
 - `.cache/{ticker}/panel.json` — 50 个 Signal + 投票统计

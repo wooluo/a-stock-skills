@@ -71,7 +71,7 @@ metadata:
 **推荐使用诊断闸门模块**（覆盖4大指数+软硬规则，比手工查询更全面）：
 
 ```bash
-cd ~/oddindicators && python3 scripts/diagnostic_gate.py
+盘前诊断门槛：按本节检查表逐项执行（原 diagnostic_gate 脚本属 oddindicators 工具链，未随包分发）
 ```
 
 闸门返回 GREEN(可操作)/YELLOW(谨慎)/RED(空仓)，RED时直接终止五层分析。
@@ -155,7 +155,7 @@ klines = get_klines(code='000001', days=120)
 ```python
 import json, pandas as pd, numpy as np
 
-CACHE_DIR = '~/oddindicators/data/klines_cache'
+CACHE_DIR = os.environ.get('KLINE_CACHE', './data/klines_cache')  # 需自备全量日K缓存
 
 def load_klines(code):
     """加载本地K线缓存，兼容vol/volume字段，处理空klines数组"""
@@ -594,7 +594,7 @@ L5 ✅ 均4/4 周向上 月向上
 
 **用法：**
 ```bash
-cd ~/oddindicators && python3 ~/.hermes/skills/stock-screening/five-layer-stock-picking/scripts/gut_feel_scan.py
+python3 scripts/gut_feel_scan.py
 ```
 脚本：`scripts/gut_feel_scan.py`（可独立运行，接受参数：top_n [out_file]）
 
@@ -615,7 +615,7 @@ cd ~/oddindicators && python3 ~/.hermes/skills/stock-screening/five-layer-stock-
 
 **用法：**
 ```bash
-cd ~/oddindicators && bash -i -c 'env -u http_proxy -u https_proxy -u HTTP_PROXY -u HTTPS_PROXY python3 ~/.hermes/skills/stock-screening/five-layer-stock-picking/scripts/five_layer_full_scan.py'
+python3 scripts/five_layer_full_scan.py
 ```
 
 脚本：`scripts/five_layer_full_scan.py`（自动完成大盘检查→盘感快筛→五层逐只验证）
@@ -671,7 +671,7 @@ result['prime_5d'] = float(prime_inflow_5d) if prime_inflow_5d is not None else 
 
 **推荐：直接用诊断闸门模块**（覆盖4大指数+软硬规则+崩盘检测）：
 ```bash
-cd ~/oddindicators && python3 scripts/diagnostic_gate.py
+盘前诊断门槛：按本节检查表逐项执行（原 diagnostic_gate 脚本属 oddindicators 工具链，未随包分发）
 # 输出GREEN/YELLOW/RED，RED时直接返回空仓，不执行后续步骤
 ```
 
@@ -681,7 +681,7 @@ cd ~/oddindicators && python3 scripts/diagnostic_gate.py
 
 **A路：V9.1技术面扫描**
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/buy_scanner_v9.py full
+# buy_scanner_v9 属 oddindicators 工具链（未随包分发）——第1-3层可用 scripts/five_layer_scan.py 替代验证
 ```
 提取 ★★★ 和 ★★ 候选代码。
 
@@ -716,8 +716,7 @@ cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scri
 ### 批量筛选脚本
 K线层面（第1/5层）的批量分析可调用打包脚本：
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-  python3 ~/.hermes/skills/stock-screening/five-layer-stock-picking/scripts/five_layer_scan.py 002428 002297 300131
+python3 scripts/five_layer_scan.py 002428 002297 300131
 ```
 资金面/散户/筹码（第2/3/4层）需通过thsdk问财查询另行补充。
 
@@ -824,7 +823,7 @@ for item in r.data:
 ## 数据源优先级
 
 - 第0层 大盘：诊断闸门 `diagnostic_gate.py`（4大指数+软硬规则）或腾讯行情API（备用）
-- 第1层 量价：本地K线缓存 `~/oddindicators/data/klines_cache/{code}.json`（**推荐用 `data_degradation.get_klines()` 统一降级接口**）
+- 第1层 量价：本地K线缓存 `$KLINE_CACHE/{code}.json`（**推荐用 `data_degradation.get_klines()` 统一降级接口**）
 - 第2层 资金：用户APP截图 > 问财NLP > 东财datacenter（东财可能延迟/失真）
 - 第3层 散户：问财NLP via thsdk（DDE散户数量指标）
 - 第4层 筹码：问财NLP（集中度90/获利比）+ 本地VWAP估算
@@ -841,7 +840,7 @@ klines = get_klines(code='000001', days=120)
 
 ## thsdk调用注意
 
-- 必须用 `bash -i -c 'python3 script.py'` 加载~/.bashrc中的THS环境变量
+- 必须用 `bash -i -c 'python3 script.py'` 加载 shell 配置中的 THS 环境变量
 - 限频250ms/次，实测每次调用前 `time.sleep(1.5)` 最安全（1s偶有触发限频）
 - 连续调用报"兄弟,太快啦!!!" = 需要增加间隔
 - 返回Response对象，`.df`是pandas DataFrame（**优先用**，比`.data`更方便），`.data`是`list[dict]`
@@ -881,17 +880,17 @@ klines = get_klines(code='000001', days=120)
 
 **规则：** 每次跑扫描前，先验证本地缓存最新日期：
 ```bash
-python3 -c "import json; d=json.load(open('~/oddindicators/data/klines_cache/000001.json')); print(d['klines'][-1]['date'])"
+python3 -c "import json; d=json.load(open(os.environ.get('KLINE_CACHE', '.') + '/000001.json')); print(d['klines'][-1]['date'])"
 ```
 如果日期不是最新交易日，从T490同步：
 ```bash
-rsync -avz t490:~/oddindicators/data/klines_cache/ ~/oddindicators/data/klines_cache/
+rsync -avz t490:$KLINE_CACHE/ $KLINE_CACHE/
 ```
 同步后用MD5抽样验证：
 ```bash
 for code in 000001 002428 688711; do
-  d=$(md5sum ~/oddindicators/data/klines_cache/${code}.json | awk '{print $1}')
-  t=$(ssh t490 "md5sum ~/oddindicators/data/klines_cache/${code}.json | awk '{print \$1}'")
+  d=$(md5sum "$KLINE_CACHE/${code}.json" | awk '{print $1}')
+  t=$(ssh t490 "md5sum \"$KLINE_CACHE/${code}.json\" | awk '{print \$1}'")
   [ "$d" = "$t" ] && echo "$code ✅" || echo "$code ❌"
 done
 ```
@@ -1015,10 +1014,10 @@ price = round(df.iloc[-1]['close'], 2) if df is not None else 0
 
 ```bash
 # 快速出图（5-10秒，仅K线+MA线）
-cd ~/projects/PA-agent && python3 tools/render_chart.py 600519 -n 70
+cd $PA_AGENT_HOME && python3 tools/render_chart.py 600519 -n 70
 
 # 完整PA分析+出图（含AI决策线+支撑阻力位）
-cd ~/projects/PA-agent && python3 tools/cli_analyze.py 600519 -n 30 --chart
+cd $PA_AGENT_HOME && python3 tools/cli_analyze.py 600519 -n 30 --chart
 ```
 
 脚本输出PNG绝对路径，用`MEDIA:`发送。详见`pa-agent-cli`技能。

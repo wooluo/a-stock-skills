@@ -101,10 +101,10 @@ version: 1.0.0
 ## thsdk正确用法（踩坑记录）
 ```python
 import sys, os
-sys.path.insert(0, '~/.local/lib/python3.12/site-packages')
+sys.path.insert(0, os.environ.get('HOME', '') + '/.local/lib/python3.12/site-packages')
 
 # 1. 设置环境变量（从bashrc读取）
-bashrc = open('~/.bashrc').read()
+bashrc = open(os.path.join(os.environ.get('HOME', '.'), '.bashrc')).read()
 for line in bashrc.split('\n'):
     if 'THS_USER' in line or 'THS_PWD' in line:
         line = line.strip()

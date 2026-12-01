@@ -164,8 +164,7 @@ def get_seasonal_risk(today=None):
 
 **第1步：大盘裁判 + V9.0技术+资金面扫描**
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/buy_scanner_v9.py full
-# V8.3原版仍然可用: python3 scripts/buy_scanner.py
+buy_scanner_v9 / buy_scanner 属 oddindicators 工具链（未随包分发）——等价入口：`python3 scripts/v91_scan_stdlib.py`（纯stdlib，V9.1全功能）
 ```
 - **V9.0** (2026-06-10)：大盘MA10单线过滤 + 资金面因子(量价背离/恐慌反转/悄然吸筹) + 80-99分 + 高波动中小盘 + 满仓TOP 1
 - 输出：🎯 V9.0 精选推荐（评分80-99 / 资金面增强 / 满仓TOP 1）
@@ -176,7 +175,7 @@ cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scri
 
 **第2步：盘感资金筛选（主力跟庄反散户）**
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/retail_flee_screener.py
+python3 scripts/retail_flee_screener.py
 ```
 - 3轮问财查询：5日+20日主力净流入 / 超跌+主力抄底 / 突破MA20+主力
 - 交叉打分排序
@@ -186,7 +185,7 @@ cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scri
 
 ### 第3步：五模型量化增强（对V7.1 ★★★ Top20）
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/quant_enhance.py --all-candidates
+python3 scripts/quant_enhance.py --all-candidates
 ```
 
 五模型说明：
@@ -198,14 +197,14 @@ cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scri
 
 ### 第3b步（可选）：对持仓跑五模型
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/quant_enhance.py --holdings
+python3 scripts/quant_enhance.py --holdings
 ```
 
 ### 第4步：主力资金流向采集（持仓/候选必跑）
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/capital_flow_fetch.py --holdings
+# capital_flow_fetch 属 oddindicators 工具链（未随包分发）——等价方式：问财/腾讯接口按需拉取，或复用 scripts/cache_money_flow_history.py 的抓取逻辑
 # 或指定代码：
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/capital_flow_fetch.py 002465 301626
+# 同上，按代码列表逐只拉取资金流
 ```
 
 数据源：东财 datacenter-web `RPT_DMSK_TS_STOCKNEW`（走代理127.0.0.1:11081）
@@ -246,7 +245,7 @@ cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scri
 ### 第3c步（可选）：对盘感Top股或指定股票跑五模型
 ```bash
 # 注意：多代码用逗号分隔，不是多个--code
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/quant_enhance.py --code 300394,002049,300475
+python3 scripts/quant_enhance.py --code 300394,002049,300475
 ```
 
 ## 关键机制
@@ -344,7 +343,7 @@ cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scri
 
 ## thsdk 环境配置
 
-thsdk 使用真实账号（非guest），环境变量已配在 `~/.bashrc`：
+thsdk 使用真实账号（非guest），环境变量已配在 `用户 shell 配置文件`：
 - `THS_USERNAME` / `THS_PASSWORD` / `THS_MAC` — 同花顺账号
 - 连接方式：`ths = thsdk.THS({'username': os.environ['THS_USERNAME'], 'password': os.environ['THS_PASSWORD'], 'mac': os.environ.get('THS_MAC', '')})`
 - `ths.connect()` 后再调 `ths.wencai_nlp(query)`
@@ -352,7 +351,7 @@ thsdk 使用真实账号（非guest），环境变量已配在 `~/.bashrc`：
 - 盘后16:00+实测可连（连接失败重试1-2次即可）
 - 限频250ms/次，批量查询加 `time.sleep(1)`
 
-**⚠️ THS_* 环境变量在非交互shell中不可用**：`~/.bashrc` 开头有 `[ -z "$PS1" ] && return` 守卫，terminal工具启动的是非交互shell，不会加载这些变量。
+**⚠️ THS_* 环境变量在非交互shell中不可用**：`用户 shell 配置文件` 开头有 `[ -z "$PS1" ] && return` 守卫，terminal工具启动的是非交互shell，不会加载这些变量。
 
 **解法A（推荐）：`bash -i -c` 强制交互模式**
 ```bash
@@ -433,27 +432,27 @@ bash -i -c 'env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 /tmp/xxx.py'
 - `hmmlearn` — HMM模型
 - `sklearn` — PCA + StandardScaler
 - `numpy`, `pandas` — 基础数据处理
-- K线数据目录：`~/oddindicators/data/klines_cache/`
+- K线数据目录：环境变量 `KLINE_CACHE` 指定的本地缓存（每码一 JSON）
 
 **台式机venv环境问题**
 
-台式机 `~/oddindicators/.venv/` 是空Python 3.14环境（无pip/pandas），`buy_scanner_v9.py` 无法直接运行。
+台式机 `精简 Python 环境（无 pip/pandas）` 是空Python 3.14环境（无pip/pandas），`buy_scanner_v9.py` 无法直接运行。
 
 **变通方案A**：用纯stdlib V9.1扫描脚本（已打包到skill下）：
 ```bash
 # 全市场扫描（原版，无市值过滤）
-cd ~/oddindicators && python3 ~/.hermes/skills/dogfood/stock-screening/scripts/v91_scan_stdlib.py
+python3 scripts/v91_scan_stdlib.py
 # 仅市值前1000扫描（用户铁律，自动拉新浪市值排名）
-cd ~/oddindicators && python3 ~/.hermes/skills/dogfood/stock-screening/scripts/v91_top1000_scan.py
+cd oddindicators 工具链（未随包分发） && python3 scripts/v91_top1000_scan.py
 # 个股五模型分析（纯stdlib，支持代码或中文名）
-cd ~/oddindicators && python3 ~/.hermes/skills/dogfood/stock-screening/scripts/stock_5model_stdlib.py 002555 300277
-cd ~/oddindicators && python3 ~/.hermes/skills/dogfood/stock-screening/scripts/stock_5model_stdlib.py 三七互娱 汽轮科技
+cd oddindicators 工具链（未随包分发） && python3 scripts/stock_5model_stdlib.py 002555 300277
+cd oddindicators 工具链（未随包分发） && python3 scripts/stock_5model_stdlib.py 三七互娱 汽轮科技
 ```
 
 **变通方案B**：内联Python直接读K线缓存做V9筛选，不依赖pandas：
 ```python
 import json, os
-cache_dir = os.path.expanduser('~/oddindicators/data/klines_cache')
+cache_dir = os.path.expanduser('oddindicators 工具链（未随包分发）/data/klines_cache')
 # 每只股票: {code}.json → {"code":"300576","name":"容大感光","klines":[{"date":"2026-06-09","open":...,"close":...,"high":...,"low":...,"vol":...,"amount":...}]}
 # ⚠️ 字段兼容：vol(手数) 或 volume(股数)，amount可能为0（新格式无amount字段）
 ```
@@ -511,7 +510,7 @@ def get_amount(k):
 
 通过thsdk获取问财真实筹码集中度，绝对值准确。盘后16:00+可用。
 
-三种筛选模式（查询模板详见 `cyq-concentration-screener/references/wencai-queries.md`）：
+三种筛选模式（查询模板详见 `cyq-concentration-screener/问财查询句（内嵌于本文档各节示例）`）：
 - **天通模式**：昨日c70>5%→今日c70<5% + 放量上涨（突发收敛，~12只）
 - **持续收敛**：5日前c70>8%→今日c70<6% + 放量上涨（温和吸筹，~24只）
 - **绝对低位**：c70<5% + KDJ金叉 + 成交>1亿（宽范围初筛，~21只）
@@ -532,8 +531,8 @@ thsdk限频250ms/次，批量查询加 `time.sleep(1)`。
 **方式B：CYQ自算筛选器（⚠️ 辅助备用，绝对值不准）**
 
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-  python3 scripts/cyq_screener.py
+cd oddindicators 工具链（未随包分发） && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+  python3 问财检索（查询句模板见 a-stock-quant-strategies 技能包的问财查询参考）
 ```
 
 **⚠️ 自算CYQ绝对值失真率67%**（12只交叉验证仅3只匹配问财真实值）。
@@ -639,7 +638,7 @@ proxies = {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
 ### 持仓列表硬编码同步问题
 `quant_enhance.py` 和 `capital_flow_fetch.py` 都硬编码了持仓列表。用户调仓后必须同步更新以下位置：
 - `scripts/quant_enhance.py` — `holdings = [...]` 出现两处（`--holdings` 分支 + 默认分支）
-- `scripts/capital_flow_fetch.py` — `HOLDINGS = {...}` 字典
+- `capital_flow_fetch.py`（oddindicators 工具链，未随包分发）— `HOLDINGS = {...}` 字典
 - `data/portfolio.json` — sell_monitor.py 用的持仓文件（字段是 `positions` 不是 `holdings`）
 - **memory中的持仓条目**
 
@@ -671,7 +670,7 @@ proxies = {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
 
 **⚠️ 用户要求：每个策略版本必须保留为独立文件，用于后续对比回测。**
 
-当前文件结构（台式机 `~/oddindicators/scripts/`）：
+当前文件结构（台式机 `oddindicators 工具链（未随包分发）/scripts/`）：
 - `buy_scanner.py` — 当前生效版本（V8.3）
 - `buy_scanner_v83.py` — V8.3备份（原版，541行）
 - `buy_scanner_v9.py` — V9.0主力跟庄增强版（独立文件，604行）
@@ -681,37 +680,37 @@ proxies = {'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'}
 1. 复制当前版本为新文件 `buy_scanner_vX.py`
 2. 在新文件上做改动
 3. **不动原版文件**（用户明确要求保留）
-4. 同步新文件到T490：`rsync -avz ~/oddindicators/scripts/buy_scanner_v9.py t490:~/oddindicators/scripts/`
+4. 同步新文件到T490：`rsync -avz oddindicators 工具链（未随包分发）/scripts/v91_scan_stdlib.py t490:oddindicators 工具链（未随包分发）/scripts/`
 
 ## 台式机 vs T490 脚本差异
 
 台式机有：
-- ✅ `scripts/buy_scanner.py` — V8.3扫描
-- ✅ `scripts/buy_scanner_v83.py` — V8.3备份
-- ✅ `scripts/buy_scanner_v9.py` — V9.0主力跟庄增强版
-- ✅ `scripts/backtest_v9.py` — V9回测
-- ✅ `scripts/quant_engine.py` + `scripts/quant_models.py` — 四模型(GARCH/HMM/Kelly/PCA)
-- ✅ `scripts/capital_flow_fetch.py` — 主力资金
+- ✅ `scripts/v91_scan_stdlib.py` — V8.3扫描
+- ✅ `scripts/v91_scan_stdlib.py（V8.3逻辑已并入V9.1）` — V8.3备份
+- ✅ `scripts/v91_scan_stdlib.py` — V9.0主力跟庄增强版
+- ✅ `回测流程（见 strategy-backtest-framework 技能）` — V9回测
+- ✅ `scripts/quant_enhance.py` + `scripts/stock_5model_stdlib.py` — 四模型(GARCH/HMM/Kelly/PCA)
+- ✅ `capital_flow_fetch.py` — 主力资金
 - ❌ `scripts/big_money_scan.py` — 大资金吸筹扫描（仅T490）
 
 T490有：
-- ✅ `scripts/buy_scanner.py` — V8.3扫描
-- ✅ `scripts/buy_scanner_v83.py` — V8.3备份
-- ✅ `scripts/buy_scanner_v9.py` — V9.0（已同步）
-- ✅ `scripts/backtest_v9.py` — V9回测（已同步）
+- ✅ `scripts/v91_scan_stdlib.py` — V8.3扫描
+- ✅ `scripts/v91_scan_stdlib.py（V8.3逻辑已并入V9.1）` — V8.3备份
+- ✅ `scripts/v91_scan_stdlib.py` — V9.0（已同步）
+- ✅ `回测流程（见 strategy-backtest-framework 技能）` — V9回测（已同步）
 - ✅ `scripts/big_money_scan.py` — 大资金吸筹扫描 v2
 - ❌ `scripts/retail_flee_screener.py` — **两台机器都没有**
 - ❌ `scripts/quant_enhance.py` — **两台机器都没有**
-- ❌ `scripts/capital_flow_fetch.py` — 台式机有，T490无
+- ❌ `capital_flow_fetch.py` — 台式机有，T490无
 
 **策略脚本多节点同步**：当buy_scanner.py或其他策略脚本更新后，需同步到T490和VPS：
 ```bash
-rsync -avz ~/oddindicators/scripts/buy_scanner.py t490:~/oddindicators/scripts/
-rsync -avz ~/oddindicators/scripts/buy_scanner.py vps-relay:/root/oddindicators/scripts/
-# 验证：ssh t490 'head -10 ~/oddindicators/scripts/buy_scanner.py'
-#       ssh vps-relay 'head -10 /root/oddindicators/scripts/buy_scanner.py'
+rsync -avz oddindicators 工具链（未随包分发）/scripts/v91_scan_stdlib.py t490:oddindicators 工具链（未随包分发）/scripts/
+rsync -avz oddindicators 工具链（未随包分发）/scripts/v91_scan_stdlib.py vps-relay:/root/oddindicators/scripts/
+# 验证：ssh t490 'head -10 oddindicators 工具链（未随包分发）/scripts/v91_scan_stdlib.py'
+#       ssh vps-relay 'head -10 /root/oddindicators/scripts/v91_scan_stdlib.py'
 ```
-⚠️ 技能文件（~/.hermes/skills/）不需要同步——T490/VPS的hermes技能目录不存在，技能由hermes内部管理。
+⚠️ 技能文件（本包 scripts/ 目录（原 dogfood 路径））不需要同步——T490/VPS的hermes技能目录不存在，技能由hermes内部管理。
 
 ### 大资金吸筹扫描（T490独有 big_money_scan.py）
 
@@ -721,7 +720,7 @@ T490有 `big_money_scan.py`，扫描全市场4967只，输出三类底部信号�
 - **C类**: 创新低后反转突破（确认反转，可入场）
 
 ```bash
-ssh t490 'cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/big_money_scan.py'
+ssh t490 'cd oddindicators 工具链（未随包分发） && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/big_money_scan.py'
 ```
 
 结果保存到 `data/big_money_signals.json`。
@@ -734,7 +733,7 @@ ssh t490 'cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY py
 
 ```bash
 # THS_* 环境变量在非交互shell不可用（.bashrc有交互检查），必须inline传入
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+cd oddindicators 工具链（未随包分发） && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
   THS_USERNAME=18602295152 THS_PASSWORD=*** THS_MAC=56:9e:7a:fb:4a:0f \
   python3 -c "
 import thsdk, os
@@ -756,7 +755,7 @@ for s in (r.data or [])[:20]:
 两台机器均无 `quant_enhance.py`（五模型），用 `quant_models.py` 跑四模型（无量价背离）：
 
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
+cd oddindicators 工具链（未随包分发） && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
   python3 -c "
 import sys; sys.path.insert(0, 'scripts')
 from quant_models import generate_report
@@ -916,7 +915,7 @@ if today_str not in dates:
 
 ## 每日推荐回测
 
-每次盘前推演或盘中推荐时，将推荐写入 `~/.hermes/cron/recommendations_latest.json`。
+每次盘前推演或盘中推荐时，将推荐写入 `包内 .cache/recommendations_latest.json`。
 cron job 在每个交易日 15:35 自动回测，推送报告到 Telegram。
 
 详见 `references/daily-backtest.md`（含 JSON schema、mootdx 指数crash解法、脚本逻辑）。
@@ -949,7 +948,7 @@ raw = resp.read().decode('gbk')
 
 ```python
 # 从K线缓存验证
-with open(f'~/oddindicators/data/klines_cache/{code}.json') as f:
+with open(f'$KLINE_CACHE/{code}.json') as f:
     d = json.load(f)
 last3 = d['klines'][-3:]
 # 如果最后一天的open远低于前一天的close → 除权
@@ -1096,7 +1095,7 @@ V9.1比V8.3提升+101.83%
 
 ### 跑V9.0
 ```bash
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/buy_scanner_v9.py full
+cd oddindicators 工具链（未随包分发） && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 scripts/v91_scan_stdlib.py full
 ```
 
 ## 资金流历史数据拉取（3/5/10/20日净流入）

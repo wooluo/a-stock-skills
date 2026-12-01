@@ -85,7 +85,7 @@ REBOUNCE_VOL_CONFIRM = False # T+2放量确认
 ### 1. 盘前扫描
 
 ```bash
-cd ~/oddindicators && python3 scripts/bnf_screener.py scan
+扫描：按下方『筛选规则』参数做全市场扫描（规则与参数内嵌于本文档，无需外部脚本）
 ```
 
 输出当前市场BNF恐慌抄底信号，按评分排序。无信号时显示"BNF休息日"。
@@ -93,7 +93,7 @@ cd ~/oddindicators && python3 scripts/bnf_screener.py scan
 ### 2. 全量回测
 
 ```bash
-cd ~/oddindicators && BNF_MODE=backtest python3 scripts/bnf_screener.py backtest
+回测：对历史每个交易日套用筛选规则→次日买入→统计各持有期收益（验证结论见上文576参数搜索）
 ```
 
 输出全市场历史回测统计，含胜率/收益/盈利因子/分组分析。
@@ -103,8 +103,7 @@ cd ~/oddindicators && BNF_MODE=backtest python3 scripts/bnf_screener.py backtest
 可在盘前定时扫描BNF信号，与buy_scanner V9.1并列执行：
 ```bash
 # 盘前9:00同时跑V9.1和BNF
-python3 ~/oddindicators/scripts/buy_scanner.py scan
-python3 ~/oddindicators/scripts/bnf_screener.py scan
+# 原与 oddindicators 工具链（buy_scanner.py 等）联动，该工具链未随包分发；按本文档规则自建扫描入口即可
 ```
 
 ## 评分体系
@@ -141,7 +140,7 @@ python3 ~/oddindicators/scripts/bnf_screener.py scan
 
 ## 信号输出格式
 
-扫描结果保存至 `~/oddindicators/data/bnf_signals.json`
+扫描结果建议保存至包内 `.cache/bnf_signals.json`
 
 终端输出格式：
 ```
@@ -174,7 +173,7 @@ python3 ~/oddindicators/scripts/bnf_screener.py scan
 
 数据源 wangwang-etf.com（桃子冰粉·汇金证金持仓追踪，静态 JSON 无鉴权直连，交易日 ~23:30 更新）。
 
-**脚本**：`~/oddindicators/scripts/national_team_monitor.py`
+**联动**：国家队ETF资金监控另见 national-team-etf-flow 技能
 - 监控 10 只国家队核心宽基（510300/510310/510330/159919/510050/510500/512100/159845/560010/159915）
 - 信号口径：篮子加权跌幅 ≤ -1.5% = 恐慌日；净流入金额 ≥ 滚动 250 日 P90 = 异动
   - `STRONG` 恐慌+巨量承接 → BNF 三重共振确认（panic_scan_today.py 全体候选 **+8 分**）

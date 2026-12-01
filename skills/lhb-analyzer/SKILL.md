@@ -23,8 +23,8 @@ metadata:
 ## 数据流
 
 1. 调用 `scripts/fetch_lhb.py {ticker}` 拿到原始龙虎榜数据
-2. 调用 `lib/seat_db.py::match_seats_in_lhb()` 识别游资席位
-3. 用 `lib/seat_db.py::is_in_range()` 判断该游资是否在射程内
+2. 将上榜席位与本skill内置的游资席位特征比对（历史打法/操作周期/常用标的），识别游资席位
+3. 按席位射程规则（该游资是否处于活跃操作期、标的是否在其能力圈）判断是否在射程内
 4. 拉取同板块龙虎榜对比（找辨识度龙头）
 
 ## 输出 markdown 结构

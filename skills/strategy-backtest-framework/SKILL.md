@@ -2,8 +2,8 @@
 name: strategy-backtest-framework
 display_name: 本地策略回测框架
 display_name_en: Strategy Backtest Framework
-description: 本地K线缓存驱动的A股策略回测框架。用~/oddindicators/data/klines_cache/的5000+只全量历史K线， 实现任意选股规则+止盈止损+仓位管理的日级回测。 触发词：「回测」「策略回测」「backtest」「测试这个策略」「跑一下这个选股规则」
-description_zh: 本地K线缓存驱动的A股策略回测框架：基于全量5000+只历史K线，实现任意选股规则+止盈止损+仓位管理的日级回测。
+description: 本地K线缓存驱动的A股策略回测框架。基于可配置的本地全量日K缓存（环境变量 KLINE_CACHE，每码一JSON）， 实现任意选股规则+止盈止损+仓位管理的日级回测。 触发词：「回测」「策略回测」「backtest」「测试这个策略」「跑一下这个选股规则」
+description_zh: 本地K线缓存驱动的A股策略回测框架：基于可配置的本地全量日K缓存（KLINE_CACHE），实现任意选股规则+止盈止损+仓位管理的日级回测。
 description_en: Local K-line-cache-driven backtest framework for A-shares - day-level backtests of any screening rule with stop-loss/take-profit and position sizing over 5,000+ symbols of history.
 version: 1.0.0
 metadata:
@@ -18,10 +18,10 @@ metadata:
 
 | 目录 | 内容 | 字段 |
 |------|------|------|
-| `~/oddindicators/data/klines_cache/{code}.json` | 日K线(5566只) | date, open, high, low, close, volume |
-| `~/oddindicators/data/klines_weekly_cache/{code}.json` | 周K线(5566只,日K重采样,~610bar/只) | 同日K；ISO周聚合，bar日期=周最后交易日，volume单位=股 |
-| `~/oddindicators/data/fundamentals_cache/{code}.json` | 基本面(5272只) | code, name, price, total_mv, circ_mv, pe_ttm, pb |
-| `~/oddindicators/data/quant_cache/{code}.json` | 量化指标 | tech: ma5/10/20/60/120/250, macd{dif,dea,macd,cross}, kdj{K,D,J,state,cross}, rsi{rsi6,rsi12,rsi24,state}, boll{upper,mid,lower,width,position}, atr14/atr20, vol_ratio5/20; trend{short,mid,long,*_slope,ma_align}; wyckoff{phase,signals,strength,support,resistance,price_position}; scores{vp_score,break_prob,signal_strength,composite} |
+| `$KLINE_CACHE/{code}.json` | 日K线(5566只) | date, open, high, low, close, volume |
+| `$KLINE_CACHE Weekly/{code}.json`（周K缓存目录） | 周K线(5566只,日K重采样,~610bar/只) | 同日K；ISO周聚合，bar日期=周最后交易日，volume单位=股 |
+| `$FUND_CACHE/{code}.json`（基本面缓存目录） | 基本面(5272只) | code, name, price, total_mv, circ_mv, pe_ttm, pb |
+| `$QUANT_CACHE/{code}.json`（量化指标缓存目录） | 量化指标 | tech: ma5/10/20/60/120/250, macd{dif,dea,macd,cross}, kdj{K,D,J,state,cross}, rsi{rsi6,rsi12,rsi24,state}, boll{upper,mid,lower,width,position}, atr14/atr20, vol_ratio5/20; trend{short,mid,long,*_slope,ma_align}; wyckoff{phase,signals,strength,support,resistance,price_position}; scores{vp_score,break_prob,signal_strength,composite} |
 
 **K线缓存格式**：JSON dict 或 list，每日为 `{date, open, high, low, close, volume}`
 
@@ -34,7 +34,7 @@ metadata:
 - **缓存结构约定（2026-08-22确认）**：`000001.json`＝上证指数占位（大盘裁判用），**平安银行(sz000001)本身不在日K缓存**；
   多数老文件`name`字段＝代码本身（新浪增量更新不填名）→ **查股票必须按代码定位文件，按名称搜会误判"数据缺失"**
   （实战：按名搜"平安银行/万科A"全部找不到，按代码查全部在库且数值正确）。
-- **周K缓存**：`data/klines_weekly_cache/` 由 `scripts/build_weekly_cache.py` 从已审计日K重采样生成
+- **周K缓存**：`data/klines_weekly_cache/` 从已审计日K重采样生成（重采样规则：ISO周聚合，bar日期=周最后交易日；构建工具未随包分发）
   （ISO周；open=周首日开、close=周末日收、high/low=周极值、volume=周合计、bar日期=周最后交易日）。
   生成后**腾讯周K独立源抽验**：4/4 OHLC分毫不差。⚠️ 腾讯周K字段序是 `[date,open,close,high,low,volume]`
   ——close在第3位high在第4位，与OHLC直觉不同；⚠️ 腾讯volume=手、本地=股，100倍差异不是错。
@@ -50,13 +50,13 @@ metadata:
   ⚠️ 限流：8线程连续请求约4450只后腾讯全量fail（fetch返None非501）→ 降3线程+失败重试sleep 2.5s退避。
   ⛔ 输出槽文件名（sina_all_20260821.json / top1000_mktcap_20260821.json）被
   sina_update.py / backtest_v10_battle.py 按名引用——只改日期不改槽名。
-- **树莓派MySQL第三同步通道**：JSON文件库(rsync)/Redis之外，`scripts/daily_sync.py`
+- **树莓派MySQL第三同步通道**：JSON文件库(rsync)/Redis之外，自建同步脚本（未随包分发）
   → 派 MySQL(<PI-IP>:3306/astock，kline_daily 1600万行)，增量幂等可重跑
   （mtime vs DB最新日期跳过 + 只插>db_latest行 + ON DUPLICATE KEY；volume<100丢弃）。
   ⚠️ 派MySQL可能比本机JSON新（多链路喂入）——动手前先盘两端终点基线。
   两遍法+接力自动化+三通道全景详见 `references/daily-backfill-two-pass-and-mysql-sync.md`
 - **审计四关卡**：A缓存vs新浪逐日OHLC交叉验证 → B拼接完整性(重复/排序/OHLC逻辑/跳空) → C成交量单位数量级 → D时效性(策略池必须到最新交易日)
-- **通宵自主模式**：用户授权"不要打扰、不需允许、早晨交付报告"。总控脚本 `~/oddindicators/scripts/overnight_pipeline.py`（更新→修复→审计→回测→稳定性→报告）。**通宵前必须冒烟测试**（截断池跑一遍抓bug）；子进程stdout全程缓冲，监控进度要数缓存新鲜度而非tail日志；`subprocess.run().returncode`（Pyright抓过return_code错拼）
+- **通宵自主模式**：用户授权"不要打扰、不需允许、早晨交付报告"。总控流程（更新→修复→审计→回测→稳定性→报告）可封装为 overnight_pipeline 脚本（未随包分发）。**通宵前必须冒烟测试**（截断池跑一遍抓bug）；子进程stdout全程缓冲，监控进度要数缓存新鲜度而非tail日志；`subprocess.run().returncode`（Pyright抓过return_code错拼）
 
 ## ⚠️ 基线重跑与引擎认证（对战/复刻类任务前置纪律，2026-08-22新增）
 
@@ -356,21 +356,21 @@ T0/T1/T2风格互补不冲突。T0吃长趋势，T1抓短线爆发，T2精挑个
 
 | 节点 | 地址 | SSH | oddindicators路径 |
 |------|------|-----|-------------------|
-| 台式机 | <DESKTOP-IP> | 本机 | ~/oddindicators |
-| T490 | <T490-IP> | `ssh t490` | ~/oddindicators |
+| 台式机 | <DESKTOP-IP> | 本机 | $HOME/oddindicators |
+| T490 | <T490-IP> | `ssh t490` | $HOME/oddindicators |
 | VPS | <VPS-IP> | `ssh vps-relay` | /root/oddindicators |
 
 ### 并行回测流程
 
 ```bash
 # 1. 写好回测脚本后，同步到三节点
-rsync -avz ~/oddindicators/scripts/backtest_xxx.py t490:~/oddindicators/scripts/
-rsync -avz ~/oddindicators/scripts/backtest_xxx.py vps-relay:/root/oddindicators/scripts/
+rsync -avz scripts/你的策略.py t490:$HOME/oddindicators/scripts/
+rsync -avz scripts/你的策略.py vps-relay:/root/oddindicators/scripts/
 
 # 2. 三节点同时启动（background=true + notify_on_complete=true）
-#    台式机: cd ~/oddindicators && python3 scripts/backtest_xxx.py
-#    T490:   ssh t490 'cd ~/oddindicators && python3 scripts/backtest_xxx.py'
-#    VPS:    ssh vps-relay 'cd /root/oddindicators && python3 scripts/backtest_xxx.py'
+#    台式机: cd $HOME/oddindicators && python3 scripts/你的策略.py
+#    T490:   ssh t490 'cd $HOME/oddindicators && python3 scripts/你的策略.py'
+#    VPS:    ssh vps-relay 'cd /root/oddindicators && python3 scripts/你的策略.py（命名占位，参考 scripts/weekvol_daily_pick.py 真实示例）'
 
 # 3. 收集结果对比
 ```
@@ -382,7 +382,7 @@ rsync -avz ~/oddindicators/scripts/backtest_xxx.py vps-relay:/root/oddindicators
 SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 BASE_DIR = os.path.dirname(SCRIPT_DIR)
 if not os.path.exists(os.path.join(BASE_DIR, 'data')):
-    for p in ['/root/oddindicators', '/opt/stock/oddindicators', '~/oddindicators']:
+    for p in ['/root/oddindicators', '/opt/stock/oddindicators', os.path.join(os.environ.get('HOME',''), 'oddindicators')]:
         if os.path.exists(os.path.join(p, 'data')):
             BASE_DIR = p
             break
@@ -398,7 +398,7 @@ print(f"节点: {os.uname().nodename}")
 - **差异来源仅可能是数据不同步**（K线缺失/波动率文件版本不同）
 
 **注意**：三机结果差异来自数据覆盖率(基本面缓存日期/K线最新日期)，不是逻辑差异。
-同步基本面缓存(`rsync -az ~/oddindicators/data/fundamentals_cache/ remote:~/oddindicators/data/fundamentals_cache/`)即可消除大部分差异。
+同步基本面缓存(`rsync -az $FUND_CACHE/ remote:$FUND_CACHE/`)即可消除大部分差异。
 
 ## 多因子评分策略设计（幻方量化风格）
 
@@ -716,5 +716,5 @@ url = f'https://web.ifzq.gtimg.cn/appstock/app/fqkline/get?param={prefix},day,{s
 - 按行业/市值分组统计胜率
 - 对比上证指数做超额收益分析
 - 多策略联合回测时加入动态权重调整（基于近期表现自动调配）
-- **策略PK对决**：见 `references/strategy_battle_20260607.md` — V3 T2 vs 6个挑战者的完整战报,以及HF-Q1~Q3/Omega/Phoenix/Horus全部回测脚本路径（均在`~/oddindicators/scripts/`下）
+- **策略PK对决**：见 `references/strategy_battle_20260607.md` — V3 T2 vs 6个挑战者的完整战报,以及HF-Q1~Q3/Omega/Phoenix/Horus全部回测脚本路径（均在oddindicators 工具链 scripts/下）
 - **策略突破方法论**：见 `references/strategy_breakthrough_methodology.md` — V3框架内暴力搜索1080种参数发现CHAMPION(+179.71%)，含3条失败路径分析+预计算架构+精度陷阱

@@ -29,7 +29,7 @@ version: 1.0.0
 
 数据源：AKShare（东财/新浪双源降级）
 AI引擎：GLM-5.2（智谱）或 DeepSeek
-项目路径：`~/projects/PA-agent/`
+项目路径：`$PA_AGENT_HOME/`
 
 ## 触发条件
 
@@ -40,16 +40,16 @@ AI引擎：GLM-5.2（智谱）或 DeepSeek
 
 ### 0. 极速分析（推荐日常使用）
 ```bash
-cd ~/projects/PA-agent && python3 tools/cli_analyze_fast.py 600519
-cd ~/projects/PA-agent && python3 tools/cli_analyze_fast.py 600519 --chart    # 含K线图
-cd ~/projects/PA-agent && python3 tools/cli_analyze_fast.py 600519 --json    # JSON格式
-cd ~/projects/PA-agent && python3 tools/cli_analyze_fast.py 600519 -n 60       # 更多K线
+cd $PA_AGENT_HOME && python3 tools/cli_analyze_fast.py 600519
+cd $PA_AGENT_HOME && python3 tools/cli_analyze_fast.py 600519 --chart    # 含K线图
+cd $PA_AGENT_HOME && python3 tools/cli_analyze_fast.py 600519 --json    # JSON格式
+cd $PA_AGENT_HOME && python3 tools/cli_analyze_fast.py 600519 -n 60       # 更多K线
 ```
 
 ### 1. 完整分析 + K线图（不着急时）
 
 ```bash
-cd ~/projects/PA-agent && python3 tools/cli_analyze.py 600519 -n 30 --chart
+cd $PA_AGENT_HOME && python3 tools/cli_analyze.py 600519 -n 30 --chart
 ```
 
 分析完成后自动生成K线图，打印PNG路径。Hermes用`vision_analyze`查看后`MEDIA:`发送给用户。
@@ -57,10 +57,10 @@ cd ~/projects/PA-agent && python3 tools/cli_analyze.py 600519 -n 30 --chart
 ### 2. 独立生成K线图（无需AI分析）
 
 ```bash
-cd ~/projects/PA-agent && python3 tools/render_chart.py 600519
-cd ~/projects/PA-agent && python3 tools/render_chart.py 600519 -n 100
-cd ~/projects/PA-agent && python3 tools/render_chart.py 600519 --entry 1800 --sl 1700 --tp 1950
-cd ~/projects/PA-agent && python3 tools/render_chart.py 600519 --support 1720,1680 --resist 1880,1950
+cd $PA_AGENT_HOME && python3 tools/render_chart.py 600519
+cd $PA_AGENT_HOME && python3 tools/render_chart.py 600519 -n 100
+cd $PA_AGENT_HOME && python3 tools/render_chart.py 600519 --entry 1800 --sl 1700 --tp 1950
+cd $PA_AGENT_HOME && python3 tools/render_chart.py 600519 --support 1720,1680 --resist 1880,1950
 ```
 
 打印PNG绝对路径。适合快速出图或五层选股后标注买卖位。
@@ -68,13 +68,13 @@ cd ~/projects/PA-agent && python3 tools/render_chart.py 600519 --support 1720,16
 ### 3. JSON格式输出
 
 ```bash
-cd ~/projects/PA-agent && python3 tools/cli_analyze.py 600519 -n 30 --json
+cd $PA_AGENT_HOME && python3 tools/cli_analyze.py 600519 -n 30 --json
 ```
 
 ### 4. 指定K线数和周期
 
 ```bash
-cd ~/projects/PA-agent && python3 tools/cli_analyze.py 600519 -n 50 -tf 1w --chart
+cd $PA_AGENT_HOME && python3 tools/cli_analyze.py 600519 -n 50 -tf 1w --chart
 ```
 
 ### 参数说明
@@ -138,7 +138,7 @@ cd ~/projects/PA-agent && python3 tools/cli_analyze.py 600519 -n 50 -tf 1w --cha
 - PyQt6（PA-agent util/event_bus依赖）
 - akshare（K线数据）
 - matplotlib（K线图渲染）
-- API key（配置在 `~/projects/PA-agent/config/settings.json`）
+- API key（配置在 `$PA_AGENT_HOME/config/settings.json`）
 - 可选环境变量 `PA_AGENT_BAOSTOCK_FALLBACK=1` 启用baostock备用源
 
 ## 耗时参考
@@ -158,7 +158,7 @@ cd ~/projects/PA-agent && python3 tools/cli_analyze.py 600519 -n 50 -tf 1w --cha
 用户着急时只跑极速版+K线图，跳过五模型/基本面/资金面：
 
 ```bash
-cd ~/projects/PA-agent && python3 tools/cli_analyze_fast.py {CODE} --chart
+cd $PA_AGENT_HOME && python3 tools/cli_analyze_fast.py {CODE} --chart
 ```
 
 发送K线图（`MEDIA:/tmp/{CODE}_fast.png`）+ 文字诊断结果即可。
@@ -170,10 +170,10 @@ cd ~/projects/PA-agent && python3 tools/cli_analyze_fast.py {CODE} --chart
 ### Step 1: 并行拉取数据（3个tool call同时发出）
 ```bash
 # PA Agent 两阶段AI分析 + K线图
-cd ~/projects/PA-agent && python3 tools/cli_analyze.py {CODE} --chart -n 60
+cd $PA_AGENT_HOME && python3 tools/cli_analyze.py {CODE} --chart -n 60
 
 # 五模型量化（GARCH/HMM/Kelly/PCA）
-cd ~/oddindicators && python3 scripts/quant_models.py --code {CODE} --name {NAME}
+cd $PA_AGENT_HOME && python3 tools/quant_models.py --code {CODE} --name {NAME}
 ```
 注意：`quant_models.py` 用 `--code`/`--name` 标志，不是位置参数。`quant_engine.py` 是纯函数库无CLI入口，不要尝试直接运行。
 
@@ -223,11 +223,11 @@ cd ~/oddindicators && python3 scripts/quant_models.py --code {CODE} --name {NAME
 
 | 节点 | 路径 | SSH | 同步方式 |
 |------|------|-----|---------|
-| **台式机(主力)** | `~/projects/PA-agent/` | 本机 | git push/pull |
-| T490 | `~/projects/PA-agent/` | `ssh t490` | git pull |
+| **台式机(主力)** | `$PA_AGENT_HOME/` | 本机 | git push/pull |
+| T490 | `$PA_AGENT_HOME/` | `ssh t490` | git pull |
 | VPS | `/opt/PA-agent/` | `ssh vps`(root用户) | git clone/pull |
 
-**注意**: VPS是root用户，`ssh vps`对应`~/.ssh/config`里的`Host vps`(User root, Port <PORT>, key=id_ed25519)。VPS没有`~/projects/`，PA-agent在`/opt/PA-agent/`。
+**注意**: VPS是root用户，`ssh vps` 对应 ssh 配置里的 Host vps（User root, Port <PORT>, key=id_ed25519）。VPS 上 PA-agent 位于 /opt/PA-agent/。
 
 **同步流程**: 台式机改代码 → `git add/commit/push` → T490 `git pull` → VPS `git pull`。如有冲突(远程有新commit)，用`git pull --rebase`，冲突用`git checkout --theirs`取远程版再补修复。
 

@@ -45,7 +45,7 @@ metadata:
 
 <HARD-GATE>
 会话启动 hook 会后台检查 GitHub 最新 release，如果本地版本落后，会在
-`skills/deep-analysis/scripts/.cache/_global/update_prompt.md` 写入完整提示文案。
+运行时向全局提示缓存（.cache/_global/update_prompt.md，脚本自动生成）写入完整提示文案。
 
 **你必须在第一次回应用户前检查这个文件**：
 

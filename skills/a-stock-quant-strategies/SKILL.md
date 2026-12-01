@@ -43,7 +43,7 @@ result = ths.wencai_nlp(query)
 ```
 
 **2️⃣ 自算高斯核CYQ（辅助，仅趋势参考）** — 失真率67%，只能判断趋势方向，不能用于绝对阈值筛选。
-脚本：`~/oddindicators/scripts/cyq_screener.py`
+实现：问财检索（查询句模板见 `references/cyq-wencai-queries.md`）或按规则自建扫描脚本
 
 ### 三种筛选模式
 
@@ -174,7 +174,7 @@ AI算力/绿色电力/AIDC建设等趋势性板块用极宽止损(SL10/15/20%)�
 
 ### 执行
 - 自动(Cron)：`*/15 9-14 * * 1-5` sell_monitor.py
-- 手动：`cd ~/oddindicators && python3 scripts/sell_monitor.py`
+- 手动：`python3 scripts/sell_monitor.py`
 
 详见 `references/sell-v71-backtest-evidence.md` 和 `references/sell-dynamic-sl-backtest.md`
 

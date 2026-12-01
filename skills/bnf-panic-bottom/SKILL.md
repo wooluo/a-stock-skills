@@ -53,12 +53,10 @@ metadata:
 
 ```bash
 # 盘前扫描（最近60根K线找信号）
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-  python3 scripts/bnf_screener.py scan
+扫描：按本文档规则全市场扫描（规则内嵌；如代理干扰抓数，先 unset http_proxy https_proxy）
 
 # 全量回测（从第20根开始扫描全部历史）
-cd ~/oddindicators && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-  python3 scripts/bnf_screener.py backtest
+回测：对历史逐日套用规则→次日买入→统计（576参数搜索结论见上文）
 ```
 
 结果保存到 `data/bnf_signals.json`。

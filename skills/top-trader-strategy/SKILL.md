@@ -288,7 +288,7 @@ bash -i -c 'cd <script_dir> && env -u http_proxy -u https_proxy python3 -u <scri
 THS_PASSWORD=*** python3 script.py
 
 # ❌ 非交互shell不加载.bashrc
-source ~/.bashrc; python3 script.py
+source "$HOME/.bashrc"; python3 script.py
 ```
 
 账户：18602295152 | MAC: 56:9e:7a:fb:4a:0f
@@ -432,5 +432,5 @@ source ~/.bashrc; python3 script.py
 ### ⚠️ 坑点4：THS密码不能出现在命令行字符串中
 
 - 不能用 `THS_PASSWORD=*** python3 script.py` 形式（安全系统拦截）
-- 正确做法：`bash -i -c 'source ~/.bashrc; python3 script.py'`
+- 正确做法：`bash -i -c 'source "$HOME/.bashrc"; python3 script.py'`
 - 因 .bashrc 有非交互shell防护（`[ -z "$PS1" ] && return`），必须用 `bash -i`

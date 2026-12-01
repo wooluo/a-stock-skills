@@ -49,20 +49,20 @@ metadata:
 - MSFT+NVDA双杀(同步跌>3%) = AI泡沫破裂确认信号
 
 ## 脚本
-~/scripts/mag7_monitor.py [full|alert]
+python3 scripts/mag7_monitor.py [full|alert]
 - 数据源: 新浪美股 hq.sinajs.cn (免费无限制)
 - 字段: 价格/涨跌幅/52周高低/PE/市值，一次请求全拿
-- 历史: ~/data/mag7/history.json 保留90天
+- 历史: 包内 .cache/history.json 保留90天
 
 ## 源头指标监控脚本
-- `~/scripts/macro_monitor.py` — 7条导火索源头数据(USD/JPY/原油/黄金/软银/ARM/DAX/恒生/VIX等 + **第0条:美债/财政螺旋**)
+- `scripts/macro_monitor.py` — 7条导火索源头数据(USD/JPY/原油/黄金/软银/ARM/DAX/恒生/VIX等 + **第0条:美债/财政螺旋**)
 - **第0条导火线:美债/财政螺旋**(2026-08-23新增, Yahoo源走Clash代理自动降级直连)
   - 指标: 10Y/30Y收益率(^TNX/^TYX,**Yahoo已返回百分数无需÷10**)、MOVE债波动率、DXY
   - 阈值(锚定实测): 10Y≥4.60⚠️/4.75🔴/5.00💀; 30Y≥5.20⚠️/5.31🔴(两年高26-08-17)/5.50💀; MOVE≥90⚠️/110🔴/140💀(25-04峰值139.9); DXY>102⚠️/105🔴
   - **判定规则: 30Y新高+MOVE<90=慢性财政重定价(股债跷跷板,可守); 30Y新高+MOVE≥90=第二阶段点火(basis trade追保螺旋,撤)**
   - 收益率↑+DXY≤97 = 财政信用定价(类英国2022),区别于流动性危机的美元荒(DXY↑)
-- `~/scripts/mag7_monitor.py` — M8股价实时监控
-- 台式机同步: `scp ~/scripts/macro_monitor.py user@<DESKTOP-IP>:~/scripts/`
+- `scripts/mag7_monitor.py` — M10股价实时监控（新浪美股，10只全有行情）
+- 两个脚本均为零依赖纯标准库，任意机器 python3 直接运行
 - references/2024-august-crash-analysis.md — 2024年8月暴跌深度复盘(数据/传导链/做空者/对比)
 
 ## 当前风险画像
@@ -75,7 +75,7 @@ metadata:
 - MSTR单日暴跌-9.3%！从高点腰斩-79.4%
 - AAPL最稳仅-7.6%回撤
 
-历史快照见本skill顶部。实时运行 `python3 ~/scripts/macro_monitor.py` 获取最新数据。
+历史快照见本skill顶部。实时运行 `python3 scripts/macro_monitor.py` 获取最新数据。
 
 ## AI三角 → 太空三角（产业演进框架）
 
@@ -156,9 +156,8 @@ ARM跌 → 软银margin call → 被迫减持OpenAI $646亿
 包含：美股隔夜+宏观风险指标+大盘方向+持仓监控+事件催化剂+blog MDX发布格式。
 
 ## Cron
-- M10巨头报告: 每天4:30 (fd988838ea00) — 10只巨头股价+技术指标+A股映射
-- 薄弱环节专项: 每天22:30周日-周四 (451b2abb47af) — 源头指标+OpenAI资金链+软银/ARM/日元/沙特
-- 收盘报告: 从其他节点接收(job_id 3bb48e8ab196), 本机无此任务
+- M10巨头报告: 每天美股收盘后 — `python3 scripts/mag7_monitor.py full`（股价+52周回撤+告警）
+- 薄弱环节专项: 周日-周四晚间 — `python3 scripts/macro_monitor.py` + 本文档 OpenAI 资金链检查表
 
 ## 2024年8月暴跌复盘(历史参考)
 
