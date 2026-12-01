@@ -34,7 +34,7 @@ metadata:
 - **缓存结构约定（2026-08-22确认）**：`000001.json`＝上证指数占位（大盘裁判用），**平安银行(sz000001)本身不在日K缓存**；
   多数老文件`name`字段＝代码本身（新浪增量更新不填名）→ **查股票必须按代码定位文件，按名称搜会误判"数据缺失"**
   （实战：按名搜"平安银行/万科A"全部找不到，按代码查全部在库且数值正确）。
-- **周K缓存**：`data/klines_weekly_cache/` 从已审计日K重采样生成（重采样规则：ISO周聚合，bar日期=周最后交易日；构建工具未随包分发）
+- **周K缓存**：从已审计日K重采样生成 —— `python3 scripts/build_weekly_cache.py`（ISO周聚合，bar日期=周最后交易日）
   （ISO周；open=周首日开、close=周末日收、high/low=周极值、volume=周合计、bar日期=周最后交易日）。
   生成后**腾讯周K独立源抽验**：4/4 OHLC分毫不差。⚠️ 腾讯周K字段序是 `[date,open,close,high,low,volume]`
   ——close在第3位high在第4位，与OHLC直觉不同；⚠️ 腾讯volume=手、本地=股，100倍差异不是错。
@@ -364,13 +364,13 @@ T0/T1/T2风格互补不冲突。T0吃长趋势，T1抓短线爆发，T2精挑个
 
 ```bash
 # 1. 写好回测脚本后，同步到三节点
-rsync -avz scripts/你的策略.py t490:$HOME/oddindicators/scripts/
-rsync -avz scripts/你的策略.py vps-relay:/root/oddindicators/scripts/
+rsync -avz 自建策略脚本 t490:$HOME/oddindicators/scripts/
+rsync -avz 自建策略脚本 vps-relay:/root/oddindicators/scripts/
 
 # 2. 三节点同时启动（background=true + notify_on_complete=true）
-#    台式机: cd $HOME/oddindicators && python3 scripts/你的策略.py
-#    T490:   ssh t490 'cd $HOME/oddindicators && python3 scripts/你的策略.py'
-#    VPS:    ssh vps-relay 'cd /root/oddindicators && python3 scripts/你的策略.py（命名占位，参考 scripts/weekvol_daily_pick.py 真实示例）'
+#    台式机: cd $HOME/oddindicators && python3 自建策略脚本
+#    T490:   ssh t490 'cd $HOME/oddindicators && python3 自建策略脚本'
+#    VPS:    ssh vps-relay 'cd /root/oddindicators && python3 自建策略脚本（命名占位，参考 scripts/weekvol_daily_pick.py 真实示例）'
 
 # 3. 收集结果对比
 ```
