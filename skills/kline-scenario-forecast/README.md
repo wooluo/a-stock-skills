@@ -12,9 +12,22 @@
 ```
 SKILL.md                        # 工作流 + 6 条硬性门控
 scripts/gen_forecast.py         # 输入 JSON → 推演图 HTML（含自动校验）
+scripts/fetch_ohlc.py           # 零依赖行情采数（东财公开API，供无MCP环境）
 references/scenario-method.md   # 锚点推导 / 概率赋值 / 锥宽纪律 / 误用清单
 references/example-zjinnolight.json  # 完整真实案例（即输入契约模板）
 ```
+
+## 在 WorkBuddy 中使用
+
+WorkBuddy 用同一套 Agent Skills 规范（SKILL.md + scripts），直接兼容：
+
+1. **导入**：WorkBuddy 客户端 → 左侧「技能」→「上传技能」→ 选择本目录打出的 zip
+   （`zip -r kline-scenario-forecast.zip kline-scenario-forecast/`），导入时自动过安全检测
+2. **采数**：WorkBuddy 沙盒里没有行情 MCP → 走 `scripts/fetch_ohlc.py`（纯标准库，
+   东财公开接口），SKILL.md 的 Step 1 方式 B 即为此场景设计
+3. **分析前置**：推演图需要先有分析结论；可在 WorkBuddy 里先让它做基本面/估值/多空
+   分析（贴入研报/新闻），再触发本 skill 画图
+4. 若 WorkBuddy 已配置行情类 MCP，优先走方式 A；整张图数据必须同源
 
 ## 三步跑通
 

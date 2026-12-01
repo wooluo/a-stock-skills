@@ -18,9 +18,9 @@ metadata:
 
 ## ⛔ 硬性门控
 
-1. **HARD-GATE-DATA**：历史K线必须来自行情工具的真实数据
-   （本环境：MCP `get_stock_performance`，字段 `开盘价,最高价,最低价,收盘价`，
-   `adjust=前复权`，近3-4个月）。逐条转录进输入 JSON，禁止编造/估算历史K线。
+1. **HARD-GATE-DATA**：历史K线必须来自真实行情数据——MCP `get_stock_performance`
+   或零依赖脚本 `scripts/fetch_ohlc.py`（东财公开接口）。逐条转录进输入 JSON，
+   禁止编造/估算历史K线；整张图数据必须同源（见 Step 1）。
 2. **HARD-GATE-ANCHOR**：每个情景的锚点价位必须可追溯至分析结论——
    估值区间（PE×EPS 推导）、前高/前低、均线（MA20/MA60）、公告披露的时间表。
    锚点依据写进 `meta.notes`。
@@ -37,14 +37,25 @@ metadata:
 
 ## 📋 工作流（三步）
 
-### Step 1 · 采数
+### Step 1 · 采数（二选一，整图必须同源）
 
+**方式 A · MCP 行情工具**（ZCode 等已配置行情 MCP 的环境）:
 ```
 MCP: get_stock_performance { codes: "<代码>", adjust: "前复权",
       indicators: "开盘价,最高价,最低价,收盘价", start: "<4个月前>", end: "今天" }
 若K线窗口 < 60 根（画MA60需要）:
 MCP: get_stock_performance { indicators: "收盘价", start: "<再往前1个月>", ... }  → ma_extra_closes
 ```
+
+**方式 B · 零依赖脚本**（WorkBuddy 沙盒 / 无行情 MCP 的环境）:
+```bash
+python3 scripts/fetch_ohlc.py --code 300308 --start 2026-09-01 --end 2026-12-01 --out k.json
+# 指数加 --index；输出直接兼容输入契约（code/name/candles/source）
+```
+
+⚠️ **同源纪律**：不同数据源的「前复权」锚点不同，绝对价位可能有分位级差异——
+一张图的历史K线、MA、现价锚定必须全部来自同一数据源（`source` 字段记录出处），
+禁止 MCP 取一半、脚本取一半。
 
 同时整理分析结论里的：前高/前低/均线位、估值推导的目标区间、已披露的催化剂时间表
 （公告/电话会原文的日期窗口，禁止虚构催化事件）。
