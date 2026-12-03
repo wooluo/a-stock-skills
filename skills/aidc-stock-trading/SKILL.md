@@ -5,7 +5,7 @@ display_name_en: AIDC Stock Trading
 description: AIDC全产业链量化交易策略。基于5212只A股近2年K线数据，从50只龙头股倒推最优买卖点特征， 再全市场验证。核心发现：A股最佳买入点出现在恐慌/超跌时刻，而非上涨趋势中。 三大策略：急跌反转(夏普0.87) > V反转(0.52) > 深度恐慌(0.46)。
 description_zh: AIDC（AI数据中心）全产业链量化交易策略：基于5212只A股近2年K线，从50只龙头倒推最优买卖点特征再全市场验证。三大策略 - 急跌反转（夏普0.87）> V反转（0.52）> 深度恐慌（0.46）。
 description_en: Quant strategy suite for the AIDC (AI data-center) supply chain, derived from two years of K-lines across 5,212 A-shares and validated market-wide. Three strategies - panic reversal (Sharpe 0.87) > V-reversal (0.52) > deep panic (0.46).
-version: 1.0.0
+version: 1.0.1
 metadata:
   triggers: AIDC策略, AIDC选股, 产业链选股, 恐慌抄底, V反转, 超跌反弹, 急跌反转
   created: 2026-06-01

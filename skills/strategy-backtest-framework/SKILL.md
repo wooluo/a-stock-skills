@@ -5,7 +5,7 @@ display_name_en: Strategy Backtest Framework
 description: 本地K线缓存驱动的A股策略回测框架。基于可配置的本地全量日K缓存（环境变量 KLINE_CACHE，每码一JSON）， 实现任意选股规则+止盈止损+仓位管理的日级回测。 触发词：「回测」「策略回测」「backtest」「测试这个策略」「跑一下这个选股规则」
 description_zh: 本地K线缓存驱动的A股策略回测框架：基于可配置的本地全量日K缓存（KLINE_CACHE），实现任意选股规则+止盈止损+仓位管理的日级回测。
 description_en: Local K-line-cache-driven backtest framework for A-shares - day-level backtests of any screening rule with stop-loss/take-profit and position sizing over 5,000+ symbols of history.
-version: 1.0.0
+version: 1.0.1
 metadata:
   triggers: 回测, 策略回测, backtest, 测试策略, 跑回测, 选股规则回测
 ---

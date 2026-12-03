@@ -5,7 +5,7 @@ display_name_en: National-Team ETF Monitor
 description: 国家队ETF份额监控与信号回测。Use when 问国家队进场、拉wangwang-etf.com数据。
 description_zh: 国家队ETF份额监控与信号回测。当用户问国家队进场、要求拉取 wangwang-etf.com 数据时使用。
 description_en: National-team ETF share monitoring and signal backtesting - pulls data from wangwang-etf.com when asked about national-team entries.
-version: 1.2.0
+version: 1.2.1
 metadata:
   tags: [etf, fund-flow, national-team, backtest, wangwang-etf]
   related_skills: [strategy-backtest-framework, stock-screening]

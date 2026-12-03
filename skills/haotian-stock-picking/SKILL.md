@@ -5,7 +5,7 @@ display_name_en: Haotian Policy Picking
 description: 基于"昊天意志"（政策导向）的A股板块轮动选股框架。 核心逻辑：政策定方向→资金跟政策→股价3-4倍回撤帮企业融资→轮动到下一个。 触发词：「昊天」「昊天意志」「政策导向」「新质生产力」「板块轮动」「下一个板块」
 description_zh: 基于「昊天意志」（政策导向）的A股板块轮动选股框架：政策定方向 → 资金跟政策 → 板块轮动。触发词 - 昊天/政策导向/新质生产力/板块轮动。
 description_en: Policy-driven A-share sector-rotation framework (Haotian will) - policy sets direction, capital follows policy, sectors rotate in turn.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # 昊天意志选股法
