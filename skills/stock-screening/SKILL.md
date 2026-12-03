@@ -5,7 +5,7 @@ display_name_en: A-Stock Screening
 description: A股盘前选股全流程：V9.1扫描器(MA10单线+资金面因子+评分75-99) → 盘感资金筛选 → 五模型量化增强。回测冠军止盈止损：SL-8%+激活3%+回落0.5%+10天(88笔/80.7%胜率/+300.5%/PF3.58)。旧V9.1参数(TP+4%回落2%→+140%)已被淘汰。输出Telegram格式推荐表。
 description_zh: A股盘前选股全流程：V9.1扫描器（MA10单线+资金面因子+评分75-99）→ 盘感资金筛选 → 五模型量化增强。回测冠军止盈止损 - SL-8%+激活3%+回落0.5%+10天（88笔/80.7%胜率/+300.5%/PF3.58），输出推荐表。
 description_en: Full pre-market A-share screening pipeline - V9.1 scanner (MA10 single-line, fund-flow factors, 75-99 scoring), capital-flow filter, five-model quant enhancement. Champion exit rules - SL-8% with 3% activation, 0.5% trail, 10-day hold (80.7% win rate, PF 3.…
-version: 1.0.1
+version: 1.0.2
 metadata:
   triggers: 选股, 盘前选股, 跑选股, 扫描, 盘前扫描, 跑一下选股, stock-screening
 ---
@@ -362,7 +362,7 @@ bash -i -c 'env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY python3 your_script.py
 **解法B（备选）：inline传入**
 ```bash
 env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-  THS_USERNAME=18602295152 THS_PASSWORD=*** THS_MAC=56:9e:7a:fb:4a:0f \
+  THS_USERNAME="$THS_USERNAME" THS_PASSWORD="$THS_PASSWORD" THS_MAC="$THS_MAC" \
   python3 your_script.py
 ```
 注意：明文密码在命令字符串中可能被安全系统拦截。优先用解法A。
@@ -734,7 +734,7 @@ ssh t490 'cd oddindicators 工具链（未随包分发） && env -u HTTP_PROXY -
 ```bash
 # THS_* 环境变量在非交互shell不可用（.bashrc有交互检查），必须inline传入
 cd oddindicators 工具链（未随包分发） && env -u HTTP_PROXY -u HTTPS_PROXY -u ALL_PROXY \
-  THS_USERNAME=18602295152 THS_PASSWORD=*** THS_MAC=56:9e:7a:fb:4a:0f \
+  THS_USERNAME="$THS_USERNAME" THS_PASSWORD="$THS_PASSWORD" THS_MAC="$THS_MAC" \
   python3 -c "
 import thsdk, os
 ths = thsdk.THS({'username': os.environ['THS_USERNAME'], 'password': os.environ['THS_PASSWORD'], 'mac': os.environ.get('THS_MAC', '')})

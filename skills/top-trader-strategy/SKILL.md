@@ -5,7 +5,7 @@ display_name_en: Top Trader Strategy
 description: 顶级游资交易策略v2。核心逻辑：买入看大盘环境(>3000上涨)，卖出只看个股表现。 模式一(长上影线)+模式二(一进二)+模式三(抗跌)。铁血卖出六刀+肉体惩罚机制。 每天只工作2小时(10:40前/14:40后)，中间只卖不买。
 description_zh: 顶级游资交易策略v2：买入看大盘环境（>3000上涨），卖出只看个股表现。三种模式（长上影线/一进二/抗跌）+ 铁血卖出六刀。每天只工作2小时（10:40前/14:40后），中间只卖不买。
 description_en: Top hot-money trading strategy v2 - buy only with a supportive market (index above 3000 and rising), sell on stock-specific signals. Three entry patterns plus six iron sell rules; two working hours a day (before 10:40 and after 14:40, sell-only in between).
-version: 2.0.1
+version: 2.0.2
 metadata:
   triggers: 游资策略, 顶级游资, 长影线选股, 一进二, 抗跌模式, 上影线, 涨停突破
 ---
@@ -291,7 +291,7 @@ THS_PASSWORD=*** python3 script.py
 source "$HOME/.bashrc"; python3 script.py
 ```
 
-账户：18602295152 | MAC: 56:9e:7a:fb:4a:0f
+账户与设备 MAC 通过 shell 配置中的 THS_USERNAME / THS_PASSWORD / THS_MAC 环境变量读取，不写入文档。
 
 ### 09:25 集合竞价
 ```

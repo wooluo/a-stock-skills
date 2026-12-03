@@ -5,7 +5,7 @@ display_name_en: PA Agent CLI
 description: PA Agent CLI分析器 - 两阶段AI驱动K线分析+K线图生成。基于wooluo/PA-agent项目，AKShare数据源，GLM-5.2/DeepSeek推理。
 description_zh: PA Agent CLI 分析器：两阶段 AI 驱动 K 线分析 + K 线图生成，基于 wooluo/PA-agent 项目，AKShare 数据源，GLM-5.2/DeepSeek 推理。
 description_en: PA Agent CLI analyzer - two-stage AI-driven candlestick analysis plus chart rendering, built on wooluo/PA-agent with AKShare data and GLM-5.2/DeepSeek inference.
-version: 1.0.1
+version: 1.0.2
 ---
 
 # PA Agent CLI 分析器

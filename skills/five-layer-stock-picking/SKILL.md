@@ -5,7 +5,7 @@ display_name_en: Five-Layer Stock Picking
 description: 用户个人五层选股框架，量价关系到日周月K线趋势五层交叉验证全部满足才出手
 description_zh: 个人五层选股框架：量价关系 → 资金面 → 散户数量 → 筹码峰 → 日/周/月K线趋势，五层交叉验证全部满足才出手。
 description_en: Personal five-layer stock-picking framework - price-volume, fund flows, retail-holder count, chip distribution, daily/weekly/monthly trend. Act only when all five layers confirm.
-version: 1.0.1
+version: 1.0.2
 metadata:
   triggers: 全面分析, 买入分析, 五层选股, 五层验证
 ---

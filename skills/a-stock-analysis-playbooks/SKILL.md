@@ -5,7 +5,7 @@ display_name_en: A-Stock Analysis Playbooks
 description: A股分析三通道手册集。①盘中异动归因+财报法证拆解（轻量事件通道）：用户说"XX跌到X元了/XX暴跌为什么/中报年报出了拆一下/是黄金坑还是半山腰/净利增长但股价跌"时，双源行情验证→板块隔离→公告排查→扣非/现金流/单季三角拆解→销售费用率判"主动收缩vs被动衰减"。②地缘政治事件交易映射（宏观事件通道）："XX冲突对A股/油价影响/局势分析/如果X国把Y拉进同盟"，实时新闻核实→油金汇报价验证已定价什么→用户模型修正→三档概率情景树+扳机排序+A股板块映射+交易纪律叠加。③UZI deep-analysis 管线运行手册（全量通道）：stage1/stage2、65评委panel全字段覆盖、agent_analysis.json、self_review误报、Playwright兜底、旧缓存行情补丁模式。共享数据铁律：先验证再分析、双源一致、52周高低用前复权重算、查不到标data_gap_acknowledged。与deep-analysis本体、stock-screening盘前选股分工互补。关键词：财报、扣非、非经常性损益、单季拆分、异动、黄金坑、地缘政治、制裁、油价冲击、局势分析、深度分析、评委覆盖、agent_analysis。
 description_zh: A股分析三通道手册集：①盘中异动归因+财报法证拆解（扣非/现金流/单季三角拆解）；②地缘政治事件交易映射（油金汇验证+三档概率情景树+板块映射）；③UZI deep-analysis 全量通道运行手册。数据铁律：先验证再分析、双源一致、查不到标 data_gap_acknowledged。
 description_en: Three-channel A-share analysis playbooks - (1) intraday-move attribution with forensic earnings breakdown (deducted-profit/cash-flow/quarterly triangulation);…
-version: 1.0.1
+version: 1.0.2
 metadata:
   tags: [finance, a-share, earnings, event-driven, geopolitics, deep-analysis, runbook]
   related_skills: [deep-analysis, stock-screening, investor-panel]

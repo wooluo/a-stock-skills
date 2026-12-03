@@ -5,7 +5,7 @@ display_name_en: K-line Scenario Forecast
 description: 基于已有基本面/估值/多空分析结论，生成"历史真实K线 + 三情景概率路径推演图"（fan chart）——红涨绿跌蜡烛 + 概率锥 + 关键价位 + 催化剂时间轴 + 情景概率表。当用户说"画个未来走势推演图、带概率的K线预测图、情景路径图、bull/base/bear走势"时使用。输出自包含 HTML（内联 SVG，零依赖离线可看）。
 description_zh: 基于已有的基本面/估值/多空分析结论，生成「历史真实K线 + 三情景概率路径」推演图（fan chart）：红涨绿跌蜡烛、概率锥、关键价位、催化剂时间轴、情景概率表，自包含 HTML 离线可看。当用户要求"画未来走势推演图 / 带概率的K线图 / 情景路径图 / bull-base-bear 走势"时使用。锚点强制可追溯至分析结论，概率为主观权重并明示非预测。
 description_en: Generate a scenario fan-chart from real historical candlesticks plus three probability-weighted paths (bull/base/bear), with probability cones, key levels, catalyst timeline and a scenario probability table. Self-contained HTML with inline SVG, zero dependencies. Trigger on requests like "draw a future trend projection with probabilities". Scenario anchors must be traceable to prior analysis; probabilities are subjective weights, explicitly not a forecast.
-version: 1.0.2
+version: 1.0.3
 category: visualization
 metadata:
   tags: [kline, scenario, fan-chart, 情景推演, 概率路径, 可视化, A股]

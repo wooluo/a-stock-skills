@@ -5,7 +5,7 @@ display_name_en: BNF Stock Picking
 description: BNF(小手川隆)恐慌抄底选股策略。5日跌幅>15%+恐慌量比>2.0x+缩量企稳+反弹确认>3%。全市场576种参数暴力搜索验证：77%胜率+15.1% PF7.88。与V9.1追涨策略互补，构成涨跌双通道。
 description_zh: BNF恐慌抄底选股：5日跌幅>15% + 恐慌量比>2.0x + 缩量企稳 + 反弹确认>3%。全市场576种参数暴力搜索验证（77%胜率/+15.1%/PF7.88），与V9.1追涨策略构成涨跌双通道。
 description_en: Panic-bottom stock screener - 5-day drop over 15%, panic volume ratio over 2.0x, shrinking-volume stabilization, rebound over 3%. Verified across 576 brute-forced parameter sets (77% win rate, PF 7.88); pairs with the V9.…
-version: 1.0.1
+version: 1.0.2
 metadata:
   trigger: bnf, 恐慌抄底, 错杀, 暴跌抄底, bnf选股
 ---

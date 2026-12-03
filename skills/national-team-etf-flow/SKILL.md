@@ -5,7 +5,7 @@ display_name_en: National Team ETF Flow
 description: 追踪中央汇金/证金「国家队」宽基ETF资金动向：份额申赎、汇金披露持仓、IF股指期货基差与套保迹象、融资余额、成交异动。数据源 wangwang-etf.com。当用户问"国家队/汪汪队/汇金在买什么、护盘了吗、宽基ETF资金流、IF基差异常、套保迹象"时使用。生成 UZI-Skill 式多维度深度分析报告。
 description_zh: 追踪中央汇金/证金「国家队」宽基ETF资金动向：份额申赎、汇金披露持仓、IF股指期货基差与套保迹象、融资余额、成交异动（数据源 wangwang-etf.com）。采用 UZI 式两段式工作流（8维骨架分 + agent 定性闭环 + 评委团 role-play + 多空大分歧），产出 Markdown + 自包含 HTML 图表仪表盘。当用户问"国家队/汪汪队/汇金在买什么、护盘了吗、宽基ETF资金流、IF基差异常、套保迹象"时使用。份额≠持仓，仅为代理指标。
 description_en: Track China's "national team" (Central Huijin / CDF) broad-ETF fund flows — share creation/redemption, disclosed Huijin holdings, IF index-futures basis and hedging signals, margin balance and volume anomalies. Data source wangwang-etf.com. UZI-style two-stage workflow (8-dimension skeleton scores + agent qualitative loop + investor panel role-play + bull/bear Great Divide) producing Markdown and a self-contained HTML chart dashboard. Trigger on "national team / Huijin buying / broad-ETF fund flow / IF basis anomaly" requests. ETF shares are only a proxy, not actual holdings.
-version: 1.1.2
+version: 1.1.3
 category: market-flow
 metadata:
   tags: [etf, national-team, fund-flow, 汇金, 证金, IF股指期货, 资金流, A股]
